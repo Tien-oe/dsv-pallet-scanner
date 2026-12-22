@@ -1,144 +1,436 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>DSV Scanner Test</title>
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+
+<script
+  src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"
+  defer>
+</script>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5fa;font:16px Arial,sans-serif;color:#172b4d}header{background:#233073;color:#fff;text-align:center;padding:22px 12px}h1{font-size:23px;margin:0 0 6px}header p{margin:0}main{max-width:580px;margin:20px auto;padding:0 12px}.card{background:white;border-radius:14px;padding:18px;box-shadow:0 2px 12px #0001}h2{font-size:19px;color:#1c3073;margin:0 0 14px}.hint{font-size:14px;line-height:1.5}button{display:block;width:100%;padding:14px;margin:9px 0;border:0;border-radius:9px;font-size:16px;font-weight:700;cursor:pointer}.primary{background:#4058d6;color:white}.secondary{background:#e9edf3;color:#243452}button:disabled{opacity:.5;cursor:default}#reader{width:100%;min-height:80px;margin:12px 0}#status{background:#e8eeff;padding:13px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}.error{background:#ffe4e4!important;color:#9d1111}.success{background:#e0f7e7!important;color:#176533}label{display:block;font-weight:700;margin:18px 0 8px}input{width:100%;padding:12px;border:1px solid #aab9d2;border-radius:8px;font-size:17px}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f2f5fa;
+  font: 16px Arial, sans-serif;
+  color: #172b4d;
+}
+
+header {
+  background: #233073;
+  color: white;
+  text-align: center;
+  padding: 22px 12px;
+}
+
+h1 {
+  font-size: 23px;
+  margin: 0 0 6px;
+}
+
+header p {
+  margin: 0;
+}
+
+main {
+  max-width: 580px;
+  margin: 20px auto;
+  padding: 0 12px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 2px 12px #0001;
+}
+
+h2 {
+  font-size: 19px;
+  color: #1c3073;
+  margin: 0 0 14px;
+}
+
+.hint {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  border: 0;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary {
+  background: #4058d6;
+  color: white;
+}
+
+.secondary {
+  background: #e9edf3;
+  color: #243452;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#reader {
+  width: 100%;
+  min-height: 80px;
+  margin: 12px 0;
+}
+
+#status {
+  background: #e8eeff;
+  padding: 13px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  background: #ffe4e4 !important;
+  color: #9d1111;
+}
+
+.success {
+  background: #e0f7e7 !important;
+  color: #176533;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin: 18px 0 8px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #aab9d2;
+  border-radius: 8px;
+  font-size: 17px;
+}
 </style>
 </head>
+
 <body>
-<header><h1>DSV SCANNER TEST</h1><p>Camera QR Code / Code 128 - HTTPS độc lập</p></header>
-<main><div class="card">
-<h2>Kiểm thử camera</h2>
-<p class="hint">Mở trực tiếp trên Chrome, Edge hoặc Safari. Chưa kết nối Google Sheets hay Apps Script.</p>
-<button type="button" class="primary" id="start">📷 Mở camera</button>
-<button type="button" class="secondary" id="stop" disabled>Đóng camera</button>
-<div id="reader"></div>
-<p id="status" role="status" aria-live="polite">Sẵn sàng. Nhấn Mở camera để cấp quyền.</p>
-<label for="result">Mã quét được</label>
-<input id="result" readonly placeholder="Chưa có kết quả">
-<button type="button" class="secondary" id="copy" disabled>Sao chép mã</button>
-<p class="hint">Chỉ hiển thị mã trên thiết bị, không ghi dữ liệu. Trang và mã nguồn được công khai trên GitHub Pages, không đưa thông tin bí mật vào đây.</p>
-</div></main>
+
+<header>
+  <h1>DSV SCANNER TEST</h1>
+  <p>Camera QR Code / Code 128 - HTTPS độc lập</p>
+</header>
+
+<main>
+<div class="card">
+
+  <h2>Kiểm thử camera</h2>
+
+  <p class="hint">
+    Mở trực tiếp trên Chrome, Edge hoặc Safari.
+    Chưa kết nối Google Sheets hay Apps Script.
+  </p>
+
+  <button
+    type="button"
+    class="primary"
+    id="start">
+    📷 Mở camera
+  </button>
+
+  <button
+    type="button"
+    class="secondary"
+    id="stop"
+    disabled>
+    Đóng camera
+  </button>
+
+  <div id="reader"></div>
+
+  <p id="status" role="status" aria-live="polite">
+    Sẵn sàng. Nhấn Mở camera để cấp quyền.
+  </p>
+
+  <label for="result">Mã quét được</label>
+
+  <input
+    id="result"
+    readonly
+    placeholder="Chưa có kết quả">
+
+  <button
+    type="button"
+    class="secondary"
+    id="copy"
+    disabled>
+    Sao chép mã
+  </button>
+
+  <p class="hint">
+    Trang chỉ hiển thị mã trên thiết bị,
+    không ghi dữ liệu vào Google Sheets.
+  </p>
+
+</div>
+</main>
+
 <script>
 (function () {
   'use strict';
+
   const el = id => document.getElementById(id);
+
   let scanner = null;
   let state = 'idle';
   let found = false;
+
   function setStatus(message, type = '') {
     el('status').textContent = message;
     el('status').className = type;
   }
+
   function updateButtons() {
     el('start').disabled = state !== 'idle';
     el('stop').disabled = state !== 'scanning';
   }
+
   async function stopCamera() {
     if (state !== 'scanning') return;
+
     state = 'stopping';
     updateButtons();
+
     const instance = scanner;
     scanner = null;
+
     try {
-      if (instance && instance.isScanning) await instance.stop();
-      if (instance) await instance.clear();
+      if (instance && instance.isScanning) {
+        await instance.stop();
+      }
+
+      if (instance) {
+        await instance.clear();
+      }
     } catch (error) {
       console.warn('Camera cleanup:', error);
     }
+
     state = 'idle';
     updateButtons();
-    if (!found) setStatus('Đã đóng camera.');
+
+    if (!found) {
+      setStatus('Đã đóng camera.');
+    }
   }
+
   async function startCamera() {
     if (state !== 'idle') return;
+
     found = false;
     el('result').value = '';
     el('copy').disabled = true;
+
     if (!window.isSecureContext) {
-      setStatus('Trang không có secure context. Hãy dùng HTTPS.', 'error');
+      setStatus(
+        'Trang không có secure context. Hãy dùng HTTPS.',
+        'error'
+      );
       return;
     }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setStatus('Trình duyệt không hỗ trợ Camera API.', 'error');
+
+    if (
+      !navigator.mediaDevices ||
+      !navigator.mediaDevices.getUserMedia
+    ) {
+      setStatus(
+        'Trình duyệt không hỗ trợ Camera API.',
+        'error'
+      );
       return;
     }
+
     if (typeof Html5Qrcode === 'undefined') {
-      setStatus('Không tải được thư viện html5-qrcode. Kiểm tra kết nối Internet hoặc chặn CDN.', 'error');
+      setStatus(
+        'Không tải được thư viện html5-qrcode. Kiểm tra Internet.',
+        'error'
+      );
       return;
     }
-    const policy = document.permissionsPolicy || document.featurePolicy;
-    if (policy && typeof policy.allowsFeature === 'function' && !policy.allowsFeature('camera')) {
-      setStatus('Camera bị chặn bởi Permissions Policy. Hãy mở trang trực tiếp.', 'error');
+
+    const policy =
+      document.permissionsPolicy ||
+      document.featurePolicy;
+
+    if (
+      policy &&
+      typeof policy.allowsFeature === 'function' &&
+      !policy.allowsFeature('camera')
+    ) {
+      setStatus(
+        'Camera bị chặn bởi Permissions Policy.',
+        'error'
+      );
       return;
     }
+
     state = 'starting';
     updateButtons();
+
     setStatus('Đang yêu cầu quyền camera...');
+
     try {
-      const instance = new Html5Qrcode('reader', {
-        formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE, Html5QrcodeSupportedFormats.CODE_128],
-        verbose: false
-      });
+      const instance = new Html5Qrcode(
+        'reader',
+        {
+          formatsToSupport: [
+            Html5QrcodeSupportedFormats.QR_CODE,
+            Html5QrcodeSupportedFormats.CODE_128
+          ],
+          verbose: false
+        }
+      );
+
       scanner = instance;
+
       await instance.start(
         { facingMode: 'environment' },
         { fps: 10 },
+
         decodedText => {
           if (found) return;
+
           const text = String(decodedText || '').trim();
+
           if (!text) return;
+
           found = true;
+
           el('result').value = text;
           el('copy').disabled = false;
-          setStatus('Quét thành công.', 'success');
+
+          setStatus(
+            'Quét thành công.',
+            'success'
+          );
+
           stopCamera();
         },
+
         () => {}
       );
+
       if (state === 'starting') {
         state = 'scanning';
         updateButtons();
-        setStatus('Camera đã mở. Đưa QR Code hoặc Code 128 vào khung.');
+
+        setStatus(
+          'Camera đã mở. Đưa QR Code hoặc Code 128 vào khung.'
+        );
       }
+
     } catch (error) {
-      const message = error && error.message ? error.message : String(error);
-      setStatus('Không mở được camera: ' + message + '\nKiểm tra quyền Camera trong trình duyệt và hệ điều hành.', 'error');
+      const message =
+        error && error.message
+          ? error.message
+          : String(error);
+
+      setStatus(
+        'Không mở được camera: ' +
+        message +
+        '\nKiểm tra quyền Camera trong trình duyệt và hệ điều hành.',
+        'error'
+      );
+
       const instance = scanner;
       scanner = null;
+
       if (instance) {
         try {
-          if (instance.isScanning) await instance.stop();
+          if (instance.isScanning) {
+            await instance.stop();
+          }
+
           await instance.clear();
+
         } catch (cleanupError) {
-          console.warn('Camera cleanup:', cleanupError);
+          console.warn(
+            'Camera cleanup:',
+            cleanupError
+          );
         }
       }
+
       state = 'idle';
       updateButtons();
     }
   }
-  el('start').addEventListener('click', startCamera);
-  el('stop').addEventListener('click', stopCamera);
-  el('copy').addEventListener('click', async () => {
-    const text = el('result').value;
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      setStatus('Đã sao chép mã.', 'success');
-    } catch (error) {
-      el('result').focus();
-      el('result').select();
-      setStatus('Hãy sao chép mã đã được chọn.');
+
+  el('start').addEventListener(
+    'click',
+    startCamera
+  );
+
+  el('stop').addEventListener(
+    'click',
+    stopCamera
+  );
+
+  el('copy').addEventListener(
+    'click',
+    async () => {
+      const text = el('result').value;
+
+      if (!text) return;
+
+      try {
+        await navigator.clipboard.writeText(text);
+
+        setStatus(
+          'Đã sao chép mã.',
+          'success'
+        );
+
+      } catch (error) {
+        el('result').focus();
+        el('result').select();
+
+        setStatus(
+          'Hãy sao chép mã đã được chọn.'
+        );
+      }
     }
-  });
-  window.addEventListener('pagehide', () => { if (state === 'scanning') stopCamera(); });
+  );
+
+  window.addEventListener(
+    'pagehide',
+    () => {
+      if (state === 'scanning') {
+        stopCamera();
+      }
+    }
+  );
+
   updateButtons();
+
 })();
 </script>
+
 </body>
 </html>
