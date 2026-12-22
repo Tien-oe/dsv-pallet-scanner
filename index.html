@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSV Scanner Test - QR / Code 128</title>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;font:16px Arial,sans-serif;color:#172b4d}header{background:#003b71;color:white;padding:22px 14px;text-align:center}h1{font-size:21px;margin:0 0 6px}header p{margin:0;font-size:13px}main{max-width:560px;margin:auto;padding:16px}.card{background:white;border-radius:12px;padding:16px;box-shadow:0 2px 10px #0001}h2{font-size:18px;color:#003b71;margin-top:0}button{width:100%;border:0;border-radius:9px;padding:14px;font-weight:bold;font-size:16px;margin:6px 0;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:#0078d4;color:white}.secondary{background:#e2e8f0;color:#172b4d}#reader{width:100%;min-height:120px}#status{padding:12px;background:#eaf2ff;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}#result{width:100%;font-size:17px;padding:12px;border:1px solid #aabbd0;border-radius:8px}label{display:block;font-weight:bold;margin:16px 0 6px}.small{font-size:13px;color:#526174;line-height:1.5}.bad{background:#fee2e2!important;color:#991b1b}.good{background:#dcfce7!important;color:#166534}
+</style>
+</head>
+<body>
+<header><h1>DSV SCANNER TEST</h1><p>Camera QR Code / Code 128 - HTTPS độc lập</p></header>
+<main><div class="card">
+<h2>Kiểm thử camera</h2>
+<p class="small">Mở trực tiếp trang này bằng Safari, Chrome hoặc Edge. Không mở trong Google Apps Script hay trình duyệt Zalo. Chưa kết nối database.</p>
+<button type="button" class="primary" id="start">📷 Mở camera</button>
+<button type="button" class="secondary" id="stop" disabled>Đóng camera</button>
+<div id="reader"></div>
+<p id="status" role="status" aria-live="polite">Sẵn sàng. Nhấn Mở camera để cấp quyền.</p>
+<label for="result">Mã quét được</label>
+<input id="result" readonly placeholder="Chưa có kết quả">
+<button type="button" class="secondary" id="copy" disabled>Sao chép mã</button>
+<p class="small">Trang chỉ nhận dạng và hiển thị mã tại thiết bị. Không gửi mã đến Google Sheets hoặc Apps Script. Không quét dữ liệu nhạy cảm khi thử nghiệm trên website công khai.</p>
+</div></main>
+<script>
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  let scanner=null, state='idle', accepted=false;
+  const status=(text,kind='')=>{$('status').textContent=text;$('status').className=kind;};
+  const controls=()=>{$('start').disabled=state!=='idle';$('stop').disabled=state==='idle';};
+  async function stop(){
+    if(state==='idle'||state==='stopping')return;
+    state='stopping';controls();
+    const current=scanner;scanner=null;
+    if(current){try{if(current.isScanning)await current.stop();await current.clear();}catch(e){console.error('Stop camera:',e);}}
+    state='idle';controls();
+    if(!accepted)status('Đã đóng camera.');
+  }
+  async function start(){
+    if(state!=='idle')return;
+    accepted=false;$('result').value='';$('copy').disabled=true;
+    if(!window.isSecureContext){status('Trang không ở môi trường HTTPS an toàn.','bad');return;}
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status('Trình duyệt không hỗ trợ Camera API.','bad');return;}
+    if(typeof Html5Qrcode==='undefined'){status('Chưa tải được thư viện html5-qrcode. Kiểm tra Internet hoặc chặn CDN.','bad');return;}
+    const allowed=document.permissionsPolicy?.allowsFeature('camera')??document.featurePolicy?.allowsFeature('camera');
+    if(allowed===false){status('Camera bị chặn bởi Permissions Policy. Hãy mở trang trực tiếp, không qua iframe.','bad');return;}
+    state='starting';controls();status('Đang yêu cầu quyền camera...');
+    try{
+      scanner=new Html5Qrcode('reader',{formatsToSupport:[Html5QrcodeSupportedFormats.QR_CODE,Html5QrcodeSupportedFormats.CODE_128],verbose:false});
+      await scanner.start({facingMode:'environment'},{fps:10,qrbox:(w,h)=>({width:Math.min(260,Math.max(80,w-24)),height:Math.min(160,Math.max(60,h-24))})},value=>{
+        if(accepted)return;const text=String(value||'').trim();if(!text)return;
+        accepted=true;$('result').value=text;$('copy').disabled=false;
+        status('Quét thành công.','good');stop();
+      },()=>{});
+      state='scanning';controls();status('Camera đã mở. Đưa QR hoặc Code 128 vào khung.');
+    }catch(e){
+      const message=e?.message||String(e);
+      status('Không mở được camera: '+message+'
+Kiểm tra quyền Camera trong trình duyệt và hệ điều hành.','bad');
+      const current=scanner;scanner=null;
+      if(current){try{if(current.isScanning)await current.stop();await current.clear();}catch(_) {}}
+      state='idle';controls();
+    }
+  }
+  $('start').addEventListener('click',start);
+  $('stop').addEventListener('click',stop);
+  $('copy').addEventListener('click',async()=>{
+    if(!$('result').value)return;
+    try{await navigator.clipboard.writeText($('result').value);status('Đã sao chép mã.','good');}
+    catch(e){$('result').focus();$('result').select();status('Không thể tự sao chép. Hãy chọn và copy mã.');}
+  });
+  window.addEventListener('pagehide',()=>{stop();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  controls();
+})();
+</script>
+</body>
+</html>
