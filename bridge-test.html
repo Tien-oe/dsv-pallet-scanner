@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DSV Scanner - Bridge Test</title>
+<style>body{font:16px Arial,sans-serif;background:#f2f5fa;color:#1f2937;margin:0;padding:18px}main{max-width:520px;margin:auto;background:white;padding:20px;border-radius:12px}button{width:100%;padding:16px;background:#0078d4;color:white;border:0;border-radius:9px;font-size:16px}#status{padding:14px;background:#e8eeff;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}#value{font-size:22px;font-weight:bold;overflow-wrap:anywhere}</style></head>
+<body><main><h2>DSV Scanner - Kiểm thử trả mã</h2><p>Trang này chỉ kiểm thử truyền mã giữa hai cửa sổ, không kết nối Google Sheets.</p><button id="launch" type="button">Mở Scanner</button><p id="status" role="status" aria-live="polite">Chưa mở Scanner.</p><p>Mã nhận được:</p><div id="value">(chưa có)</div></main>
+<script>
+(function(){'use strict';
+const status=document.getElementById('status'), value=document.getElementById('value'), button=document.getElementById('launch');
+let nonce='', popup=null;
+function newNonce(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();const a=new Uint32Array(4);crypto.getRandomValues(a);return Array.from(a).map(n=>n.toString(16).padStart(8,'0')).join('');}
+button.addEventListener('click',function(){nonce=newNonce();value.textContent='(chưa có)';const url=new URL('./',location.href);url.searchParams.set('bridge','1');url.searchParams.set('nonce',nonce);url.searchParams.set('returnOrigin',location.origin);popup=window.open(url.href,'_blank');status.textContent=popup?'Scanner đã mở. Hãy quét mã rồi quay lại trang này.':'Trình duyệt không mở được cửa sổ Scanner. Kiểm tra chặn pop-up.';});
+window.addEventListener('message',function(event){
+if(event.origin!==location.origin)return;
+if(popup&&event.source!==popup)return;
+const d=event.data;
+if(!d||d.type!=='DSV_SCANNER_RESULT'||d.version!==1||d.nonce!==nonce||typeof d.value!=='string')return;
+const text=d.value.trim();if(!text||text.length>512)return;
+value.textContent=text;status.textContent='PASS: Đã nhận mã từ Scanner qua postMessage.';
+});
+})();
+</script></body></html>
